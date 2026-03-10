@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solana Wallet Viewer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <header>
+      <h1>Solana Wallet Viewer</h1>
+      <p>Enter any public key to see its balance and tokens</p>
+    </header>
+
+    <main>
+
+      <div class="field-group">
+        <label>Network</label>
+        <div class="network-row">
+          <button class="net-btn active" data-rpc="https://api.mainnet-beta.solana.com">Mainnet</button>
+          <button class="net-btn" data-rpc="https://api.devnet.solana.com">Devnet</button>
+          <button class="net-btn" data-rpc="https://api.testnet.solana.com">Testnet</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="addr-input">Wallet Address</label>
+        <div class="input-row">
+          <input id="addr-input" type="text" placeholder="Paste a Solana public key…" autocomplete="off" spellcheck="false" />
+          <button id="fetch-btn">Look up</button>
+        </div>
+        <p id="error" class="error" hidden></p>
+      </div>
+
+      <div id="results" hidden>
+
+        <div class="result-card" id="balance-section"></div>
+
+        <div class="result-card">
+          <p class="card-label">Address</p>
+          <div class="addr-row">
+            <span id="addr-display"></span>
+            <button id="copy-btn">Copy</button>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <p class="card-label">Details</p>
+          <div class="stats-row">
+            <div class="stat">
+              <p class="stat-label">Lamports</p>
+              <p id="lamports" class="stat-val"></p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Token Accounts</p>
+              <p id="token-count" class="stat-val"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <p class="card-label">SPL Tokens</p>
+          <div id="token-list"></div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer>
+    
+    </footer>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
